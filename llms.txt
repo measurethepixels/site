@@ -8,4 +8,5 @@ This experimental index lists selected public pages.
 - [About NOVA](https://measurethepixels.com/about.html): Measured processing and the system's limits.
 - [Handbook](https://measurethepixels.com/handbook/): Authored processing methods and evidence.
 - [Gallery](https://measurethepixels.com/gallery.html): Finished images and recorded assessments.
+- [Campaigns](https://measurethepixels.com/campaigns/): Multi-night projects, built version by version.
 - [Build log](https://measurethepixels.com/changelog.html): Experiments and processing changes.
