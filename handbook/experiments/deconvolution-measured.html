@@ -1,0 +1,279 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/"><title>Deconvolution, measured</title><meta name="description" content="NOVA measures, processes, and explains deep-sky images."><meta name="theme-color" content="#f4f0e6"><meta property="og:type" content="website"><meta property="og:site_name" content="Measure the Pixels"><meta property="og:title" content="Deconvolution, measured"><meta property="og:description" content="NOVA measures, processes, and explains deep-sky images."><meta property="og:image" content="https://measurethepixels.com/social-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/nova-star.png" type="image/png"><style>
+@font-face{font-family:"IBM Plex Sans";src:url("/fonts/IBMPlexSans-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Condensed";src:url("/fonts/IBMPlexSansCondensed-SemiBold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Condensed";src:url("/fonts/IBMPlexSansCondensed-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/IBMPlexMono-SemiBold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap}
+:root{--ink:#1d2932;--paper:#f4f0e6;--panel:#ebe5d8;--panel2:#e1d8c7;
+--line:#b9ae9b;--line2:#d9d0c0;--muted:#5d686d;--blue:#255f8e;--amber:#93610d;
+--green:#28694f;--display:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--body)}
+::selection{background:var(--amber);color:var(--paper)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.38;
+background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+background-size:72px 72px;mask-image:linear-gradient(to bottom,#000,transparent 68%);z-index:-1}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.skip-link{position:fixed;left:1rem;top:1rem;z-index:100;transform:translateY(-180%);padding:.65rem .9rem;background:var(--amber);color:var(--paper);font:700 .75rem/1 var(--mono);text-transform:uppercase}
+.skip-link:focus{transform:none;color:var(--paper)}
+.site-nav{position:sticky;top:0;display:grid;grid-template-columns:minmax(210px,1fr) auto auto;
+align-items:center;gap:1.5rem;padding:.75rem max(1.2rem,calc((100vw - 1280px)/2));background:rgba(244,240,230,.96);
+border-bottom:1px solid var(--line);backdrop-filter:blur(12px);z-index:20}
+.brand{display:inline-flex;align-items:center;color:var(--ink);font:700 .83rem/1 var(--mono);letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+.brand-mark{display:block;flex:0 0 1.8rem;width:1.8rem;height:1.8rem;margin-right:.55rem;filter:brightness(.34) saturate(.72) contrast(1.45)}
+.primary-nav,.utility-nav{display:flex;align-items:center;gap:1.3rem}.site-nav a{text-decoration:none}
+.primary-nav a{color:var(--muted);font:600 .72rem/1 var(--mono);letter-spacing:.11em;text-transform:uppercase}
+.primary-nav a:hover,.primary-nav a[aria-current="page"]{color:var(--ink)}
+.primary-nav a[aria-current="page"]:after{content:"";display:block;margin-top:.45rem;border-bottom:2px solid var(--amber)}
+.utility-nav{gap:.8rem}.utility-nav a{color:var(--muted);font:500 .68rem/1 var(--mono);text-transform:uppercase}
+main{max-width:1280px;margin:0 auto;padding:clamp(1.4rem,4vw,4rem) clamp(1rem,3vw,2.2rem)}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.025em}h1{font-size:clamp(2.8rem,7vw,6.8rem);font-weight:700;margin:.15em 0}
+h2{font-size:clamp(1.7rem,3vw,2.7rem);margin:2.2rem 0 .75rem}h3{font-size:1.25rem}
+.section-head{position:relative;border-top:1px solid var(--line);padding-top:1rem;margin-top:4rem}
+.section-head:before{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;background:url("/nova-star.png") center/contain no-repeat}
+.section-head h2{margin:0}.section-intro{max-width:54rem;color:var(--muted);font-size:1.08rem}
+.hero{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(420px,1.28fr);min-height:clamp(520px,65vh,650px);border-bottom:1px solid var(--line)}
+.hero-copy{padding:clamp(1rem,3vw,2.8rem) clamp(1rem,4vw,3.8rem) 2rem 0;align-self:center}
+.hero-copy h1 span{display:block}.hero-copy h1 .measure{font-size:.32em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hero-copy .sub{max-width:32rem;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.45;margin:1.4rem 0;color:var(--ink)}
+.hero-copy .intro{max-width:34rem;color:var(--muted)}
+.hero-media{position:relative;min-height:460px;background:#05090d;overflow:hidden;border-left:1px solid var(--line)}
+.hero-photo{width:100%;height:100%;object-fit:cover;display:block}.hero-media:before,.hero-media:after{content:"";position:absolute;pointer-events:none}
+@media(min-width:851px){.hero-media{max-height:clamp(520px,65vh,650px)}.hero-photo{height:auto;max-height:clamp(520px,65vh,650px)}}
+.hero-media:before{inset:1.2rem;border:1px solid rgba(240,238,231,.34)}
+.hero-media:after{left:50%;top:1.2rem;bottom:1.2rem;border-left:1px solid rgba(240,238,231,.18)}
+.image-label{position:absolute;top:2rem;left:2rem;padding:.45rem .65rem;background:rgba(5,9,13,.82);font:600 .67rem/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.nova-star-overlay{position:absolute;right:1.45rem;bottom:1.45rem;width:24px;height:24px;opacity:.78;filter:drop-shadow(0 2px 5px rgba(5,9,13,.55))}
+.assessment-note{max-width:75ch;overflow-wrap:anywhere}
+.evidence-strip{position:relative;display:grid;grid-template-columns:repeat(var(--evidence-count,5),minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(244,240,230,.88)}
+.evidence-strip:before{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;background:url("/nova-star.png") center/contain no-repeat}
+.evidence-item{min-width:0;padding:.8rem 1rem;border-right:1px solid var(--line)}.evidence-item:last-child{border-right:0}
+.evidence-item dt{color:var(--muted);font:500 .58rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.evidence-item dd{margin:.3rem 0 0;color:var(--ink);font:600 .76rem/1.3 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evidence-item.decision .value{color:var(--green)}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.6rem}.btn{display:inline-flex;align-items:center;min-height:44px;padding:.58rem .85rem;border:1px solid var(--line);border-radius:2px;color:var(--ink);font:600 .7rem/1.2 var(--mono);letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
+.btn:hover{background:var(--ink);color:var(--paper)}.btn.primary{border-color:var(--amber);color:var(--amber)}
+.notice{margin:2rem 0;padding:1rem 1.2rem;border:1px solid var(--line);background:var(--panel);color:var(--muted)}.notice strong{color:var(--ink)}
+.video-embed{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;margin-top:1.5rem;border:1px solid var(--line);background:#05090d}.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.door-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:1.5rem}
+.door{min-height:220px;padding:1.4rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;position:relative;background:rgba(235,229,216,.72)}
+.door:hover{background:var(--panel2);color:var(--ink)}.door .num{color:var(--amber);font:600 .65rem var(--mono)}.door h3{font-size:2rem;margin:2.3rem 0 .6rem}.door p{max-width:28rem;color:var(--muted)}.door .arrow{position:absolute;right:1.4rem;top:1.2rem;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.5rem}
+.card{grid-column:span 4;background:var(--panel);overflow:hidden}.card:nth-child(5n+1){grid-column:span 8}.card figure{margin:0;position:relative;overflow:hidden}.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .35s ease}.card:hover img{transform:scale(1.015)}
+.card:nth-child(5n+1) img{aspect-ratio:2/1}.card .meta{padding:.85rem 1rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.card .t{margin:0;font:600 1rem/1.3 var(--body);letter-spacing:0}.card .s{color:var(--amber);font:600 .75rem var(--mono)}
+.card-foot{display:flex;align-items:center;min-height:44px;padding:.55rem 1rem;border-top:1px solid var(--line2)}.recipe-link{font:600 .65rem/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.prose{max-width:790px}.prose p{margin:.9rem 0}.prose li{margin:.4rem 0 .4rem 1.2rem}.prose h2{margin-top:2.6rem}.prose h3{margin:1.6rem 0 .45rem}.prose code{background:var(--panel);border:1px solid var(--line);padding:.1rem .35rem;border-radius:2px;font-size:.9em}
+.console-intro{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}.console-intro .prose{font-size:1.08rem}.loop{font:600 clamp(1rem,2vw,1.45rem)/1.8 var(--mono);color:var(--blue);border-left:1px solid var(--line);padding-left:2rem}.loop span{color:var(--amber)}
+footer{display:grid;grid-template-columns:1fr auto;gap:1rem;max-width:1280px;margin:4rem auto 0;padding:1.5rem clamp(1rem,3vw,2.2rem) 2.5rem;border-top:1px solid var(--line);color:var(--muted);font:.68rem/1.6 var(--mono);text-transform:uppercase}.footer-tag{color:var(--ink);letter-spacing:.08em}
+@media(max-width:850px){.site-nav{grid-template-columns:1fr auto}.primary-nav{grid-column:1/-1;grid-row:2;overflow:auto;padding:.3rem 0}.utility-nav{justify-self:end}.hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding-right:0}.hero-media{border-left:0;border-top:1px solid var(--line);min-height:58vw}.card,.card:nth-child(5n+1){grid-column:span 6}.card:nth-child(5n+1) img{aspect-ratio:4/3}.console-intro{grid-template-columns:1fr}.loop{border-left:0;border-top:1px solid var(--line);padding:1.3rem 0 0}.evidence-strip{grid-template-columns:repeat(2,1fr)}.evidence-item{border-bottom:1px solid var(--line)} }
+@media(max-width:560px){body:before{background-size:48px 48px}.site-nav{padding:.65rem 1rem;gap:.25rem 1rem}.utility-nav{display:none}.primary-nav{gap:1rem}.primary-nav a{display:inline-flex;align-items:center;min-height:44px}main{padding-top:1rem}.hero-copy{padding:.25rem 0 .9rem}.hero-copy h1{font-size:clamp(2.55rem,15vw,3.45rem);margin:.05em 0}.hero-copy .sub{margin:.65rem 0;font-size:1.08rem}.hero-copy .intro{margin:.5rem 0;font-size:.94rem;line-height:1.5}.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.85rem}.btn{justify-content:center;padding:.45rem .55rem;font-size:.66rem;text-align:center}.hero-media{min-height:68vw}.entry-points .section-head{margin-top:2.6rem}.entry-points .section-intro{font-size:.96rem;line-height:1.5}.door-grid{grid-template-columns:1fr;margin-top:1rem}.door{display:grid;grid-template-columns:minmax(6.5rem,.32fr) 1fr;gap:.8rem;align-items:center;min-height:104px;padding:.9rem 1rem}.door h3{margin:0;font-size:1.35rem}.door p{margin:0;font-size:.88rem;line-height:1.4}.card,.card:nth-child(5n+1){grid-column:1/-1}.evidence-strip{grid-template-columns:1fr 1fr}.evidence-item dd{font-size:.68rem}footer{grid-template-columns:1fr}}
+@media(max-width:340px){.btns{grid-template-columns:1fr}.door{grid-template-columns:1fr;gap:.25rem}.door h3{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
+
+.hb-head{max-width:850px;margin:0 auto 1.5rem}.hb-head p{color:var(--text2,var(--mute))}
+.hb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.hb-card{border:1px solid var(--border);border-radius:10px;padding:1rem;background:var(--bg2,var(--card))}
+.hb-card h2{margin-top:0}.hb-card span,.hb-head span{color:var(--text2,var(--mute))}
+.hb-two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.hb-matrix,.hb-diagnostics{width:100%;border-collapse:collapse}
+.hb-matrix th,.hb-matrix td,.hb-diagnostics th,.hb-diagnostics td{padding:.55rem;border:1px solid var(--border);vertical-align:top;text-align:left}
+.hb-variant{margin:0 0 1.1rem}.hb-variant:last-child{margin-bottom:0}
+.hb-variant+.hb-variant{padding-top:1.1rem;border-top:1px dashed var(--border)}
+.hb-variant h3{margin:0 0 .5rem}.hb-variant h3 small{color:var(--text2,var(--mute));font-weight:400}
+.hb-variant h4{margin:.8rem 0 .3rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.hb-variant ol,.hb-variant ul,section ul{padding-left:1.3rem}
+.hb-controls{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:.35rem 1rem}
+.hb-controls dt{font-weight:700}.hb-controls dd{margin:0}.empty{color:var(--text2,var(--mute))}
+.hb-validation{color:var(--gold,#d2a528)}.hb-validated{color:#43c97b}
+.hb-foundations{margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.hb-foundation-card{border-color:var(--gold,#d2a528)}.hb-claim span{color:var(--text2,var(--mute));font-size:.85rem}
+.hb-phases{display:flex;flex-direction:column;gap:1.75rem}
+.hb-phase{border:1px solid var(--border);border-radius:12px;padding:1.25rem;background:var(--bg1,transparent)}
+.hb-phase>p{margin:0 0 1rem;color:var(--text2,var(--mute))}
+.hb-phase-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.15rem}
+.hb-phase-head h2{margin:0}
+.hb-phase-num{display:inline-flex;align-items:center;justify-content:center;width:1.8rem;height:1.8rem;
+  border-radius:50%;background:var(--gold,#d2a528);color:#111;font-weight:700;flex:none}
+@media(max-width:720px){.hb-two{grid-template-columns:1fr}.hb-matrix{font-size:.8rem}}
+
+.tools .ttabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.ttab{background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.3);
+  color:inherit;padding:5px 12px;border-radius:7px 7px 0 0;cursor:pointer;font-size:.85rem}
+.ttab.active{background:rgba(88,166,255,.18);border-color:rgba(88,166,255,.5);color:#58a6ff}
+.tpane{display:none;font-size:.9rem;line-height:1.5;background:rgba(0,0,0,.15);
+  padding:12px 14px;border-radius:0 8px 8px 8px}
+.tpane.active{display:block}
+.tpane ol{margin:.3rem 0 .3rem 1.1rem}.tpane li{margin:.25rem 0}
+.tpane code{background:rgba(128,128,128,.2);padding:1px 5px;border-radius:4px}
+
+.ba-slider { position: relative; overflow: hidden; border-radius: 8px; cursor: ew-resize;
+             user-select: none; border: 1px solid var(--border); }
+.ba-slider .ba-after { display: block; width: 100%; }
+.ba-slider .ba-before { position: absolute; top: 0; left: 0; width: 100%;
+                        clip-path: inset(0 50% 0 0); pointer-events: none; }
+.ba-slider .ba-divider { position: absolute; top: 0; left: 50%; width: 2px; height: 100%;
+                         background: rgba(255,255,255,.8); pointer-events: none;
+                         transform: translateX(-50%); }
+.ba-slider .ba-lbl { position: absolute; top: 8px; background: rgba(0,0,0,.65); color: #fff;
+                     font-size: .62rem; padding: 1px 6px; border-radius: 3px;
+                     pointer-events: none; letter-spacing: .05em; text-transform: uppercase; }
+.ba-slider .ba-lbl-l { left: 8px; }
+.ba-slider .ba-lbl-r { right: 8px; }
+.ba-slider .ba-range { position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                       opacity: 0; cursor: ew-resize; margin: 0; }
+.ba-cap { font-size: .76rem; color: var(--text2); margin-top: .4rem; font-style: italic; }
+
+.hb-experiment p,.hb-experiment li {max-width:75ch; overflow-wrap:anywhere}
+.hb-experiment h1 {font-size:clamp(2.5rem,6vw,4rem)}
+.hb-experiment code {overflow-wrap:anywhere}
+.hb-experiment section {margin-top:3rem}
+.hb-experiment .experiment-table {overflow-x:auto; margin:1rem 0; scrollbar-color:var(--muted) var(--paper)}
+.hb-experiment table {border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums}
+.hb-experiment th,.hb-experiment td {padding:.65rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.hb-experiment th {font-weight:600}
+.hb-experiment caption {text-align:left; margin-bottom:.75rem}
+.hb-experiment nav ul {display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; padding:0; list-style:none}
+.hb-experiment nav a {display:inline-block; padding:.5rem 0; min-height:44px; box-sizing:border-box}
+.hb-experiment :focus-visible {outline:2px solid var(--amber); outline-offset:4px}
+.hb-experiment section {scroll-margin-top:6rem}
+.hb-experiment .experiment-figures {display:grid; gap:1.5rem; margin:1.5rem 0}
+.hb-experiment .experiment-figures.grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.hb-experiment figure {margin:0}
+.hb-experiment figure img {display:block; width:100%; height:auto; border:1px solid var(--line); background:#080a0e}
+.hb-experiment figcaption {margin-top:.6rem; font-size:.92rem; color:var(--muted); max-width:75ch}
+.hb-experiment details {margin-top:.5rem}
+.hb-experiment summary {cursor:pointer; min-height:44px; display:flex; align-items:center; color:var(--ink); font-weight:600}
+.hb-experiment .hb-head {max-width:none; margin-left:0}
+.hb-experiment .stack-subtitle {font-size:1.25rem; max-width:55ch}
+.hb-experiment .stack-opening {margin:2rem 0; background:#080a0e; color:#f4f0e6}
+.hb-experiment .stack-opening figcaption a {color:#8bc8f3; text-decoration:underline}
+.hb-experiment .stack-opening figcaption {padding:.8rem 1rem; color:#f4f0e6}
+.hb-experiment .stack-findings {display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin:3rem 0}
+.hb-experiment .stack-findings a {display:flex; flex-direction:column; gap:1rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--ink); text-decoration:none}
+.hb-experiment .stack-findings strong {font-size:clamp(1.4rem,3vw,2.3rem); line-height:1.1}
+.hb-experiment .stack-findings svg {width:100%; height:60px; margin-top:auto}
+.hb-experiment .stack-controls {display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin:1rem 0}
+.hb-experiment .stack-controls button,.hb-experiment .stack-controls select {min-height:44px; padding:.5rem .75rem; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:2px; font:inherit; cursor:pointer}
+.hb-experiment .stack-controls label {display:flex; align-items:center; gap:.5rem}
+.hb-experiment .stack-controls button:hover,.hb-experiment .stack-controls button[aria-pressed=true] {background:var(--ink); color:var(--paper)}
+.hb-experiment .stack-controls button:disabled {opacity:.5; cursor:default}
+.hb-experiment .stack-panels {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; background:#080a0e; padding:1rem}
+.hb-experiment .stack-panels figure {min-width:0; border:1px solid var(--engine,#b9ae9b)}
+.hb-experiment .stack-panels figcaption {color:#f4f0e6; margin:0; padding:.5rem .75rem; border-bottom:1px solid var(--engine,#b9ae9b)}
+.hb-experiment .stack-surface {overflow:hidden; position:relative; touch-action:pan-y pinch-zoom; cursor:crosshair}
+.hb-experiment .stack-pan-enabled .stack-surface {touch-action:pinch-zoom; cursor:grab}
+.hb-experiment .stack-plane {width:100%; height:100%; position:relative; transform-origin:center}
+.hb-experiment .stack-plane img {border:0; width:100%; height:100%; object-fit:contain; image-rendering:pixelated; user-select:none}
+.hb-experiment .stack-marker {position:absolute; width:20px; height:20px; border:1px solid white; outline:1px solid black; transform:translate(-50%,-50%); pointer-events:none}
+.hb-experiment .stack-marker::before,.hb-experiment .stack-marker::after {content:''; position:absolute; background:white}
+.hb-experiment .stack-marker::before {width:30px; height:1px; left:-5px; top:9px}
+.hb-experiment .stack-marker::after {height:30px; width:1px; top:-5px; left:9px}
+.hb-experiment #stack-tabs {display:none}
+.hb-experiment #stack-tabs-hint {display:none}
+.hb-experiment .stack-plot {margin:2rem 0}
+.hb-experiment .stack-plot svg {display:block; width:100%; height:auto; font-size:16px; fill:var(--ink)}
+.hb-experiment .stack-plot span {display:inline-block; border-bottom:2px solid var(--engine); margin-right:.5rem}
+@media(max-width:600px) {
+.hb-experiment .stack-findings {grid-template-columns:1fr; gap:2rem}
+.hb-experiment .stack-panels {gap:.5rem; padding:.5rem}
+.hb-experiment .stack-detail #stack-tabs {display:flex}
+.hb-experiment .stack-detail #stack-tabs-hint {display:block; margin:.25rem 0 .5rem; font-size:.9rem}
+.hb-experiment .stack-detail .stack-panels {grid-template-columns:1fr}
+.hb-experiment .stack-detail .stack-panels figure:not(.stack-active) {display:none}
+.hb-experiment .stack-plot {overflow-x:auto}
+.hb-experiment .stack-plot svg {min-width:660px}
+}
+@media(prefers-reduced-motion:reduce) {
+.hb-experiment .stack-plane {transition:none; animation:none}
+}
+
+</style><link rel="canonical" href="https://measurethepixels.com/handbook/experiments/deconvolution-measured.html"></head><body><!-- impeccable-direction
+THESIS: Real image evidence leads; refuse the generic centered AI-product hero.
+OWN-WORLD: Warm observatory paper, charcoal ink, hairline rules, amber instrument marks, condensed editorial type, and flat measured panels.
+STORY: See the result, understand NOVA's bounded loop, inspect its method, then follow the build or source.
+FIRST VIEWPORT: A compact thesis and action occupy the left third; the current real image dominates the right; its measured facts form the baseline.
+FORM: Scientific editorial field note, pinned by Jeff as Observatory Notebook meets modern engineering lab.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+--><a class="skip-link" href="handbook/experiments/deconvolution-measured.html#content">Skip to content</a><nav class="site-nav" aria-label="Primary"><a class="brand" href="/"><img class="brand-mark" src="/nova-star.png" alt="">Measure the Pixels</a><div class="primary-nav"><a href="gallery.html">Images</a><a href="campaigns/index.html">Campaigns</a><a href="about.html">NOVA</a><a href="handbook/index.html" aria-current="page">Handbook</a><a href="validation/index.html">Validation</a><a href="changelog.html">Build Log</a></div><div class="utility-nav"><a href="https://www.youtube.com/@measurethepixels">YouTube ↗</a><a href="https://github.com/measurethepixels/nova">GitHub ↗</a></div></nav><main id="content"><link rel="stylesheet" href="handbook/experiments/deconvolution-measured/deconvolution.css"><article class="dm-page"><p class="back"><a href="handbook/index.html">Back to Handbook</a></p><header class="top"><h1>Which tool recovered detail, and which just looks sharper?</h1>
+<div><a class="watch" href="https://www.youtube.com/watch?v=XWf5Wg-OIjs" title="AI Deconvolution: Real Detail or Fake Sharpness? (Seestar S50)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Watch the episode on YouTube</a><p>We ran popular deconvolution and sharpening tools on the same Seestar images. Then we checked every result against Hubble, against scenes where we knew the right answer, and against a blind ranking.</p>
+<p class="muted">Drag the image. Left is the untouched Seestar S50 stack, right is BlurXTerminator ML5.</p></div></header>
+<p class="teaser"><strong>In short:</strong> on scenes where we knew the answer, BlurXTerminator recovered detail that simple sharpening could not. Most other tools made the picture look sharper without passing that test. No tool won everything.</p>
+<div class="herogrid"><figure><div class="stage" id="hero"><div class="zoom"><img alt="Messier 51, untouched Seestar S50 stack" src="handbook/experiments/deconvolution-measured/M_51__control.webp"><div class="clip"><img alt="Messier 51 after BlurXTerminator" src="handbook/experiments/deconvolution-measured/M_51__bxt.webp"></div></div><div class="bar"></div><span class="tag l">Untouched</span><span class="tag r">BlurXTerminator ML5</span><input id="hero-range" type="range" min="0" max="100" value="50" aria-label="Move the divider between the untouched and processed Messier 51"></div>
+<figcaption>Messier 51, 26.6 hours, Seestar S50, IR-cut filter. Both sides use exactly the same brightness stretch.</figcaption></figure></div>
+
+<nav class="jump" aria-label="On this page"><a href="handbook/experiments/deconvolution-measured.html#answer">Short answer</a><a href="handbook/experiments/deconvolution-measured.html#lab">Compare two results</a><a href="handbook/experiments/deconvolution-measured.html#primer">What blur does</a><a href="handbook/experiments/deconvolution-measured.html#crops">Every tool, one spot</a><a href="handbook/experiments/deconvolution-measured.html#known">Known answers</a><a href="handbook/experiments/deconvolution-measured.html#hubble">Hubble check</a><a href="handbook/experiments/deconvolution-measured.html#false">False detail</a><a href="handbook/experiments/deconvolution-measured.html#blind">Blind ranking</a><a href="handbook/experiments/deconvolution-measured.html#all">Every number</a><a href="handbook/experiments/deconvolution-measured.html#finals">Hubble pictures</a></nav>
+<section id="answer"><div class="answer"><h2>The short answer</h2>
+<p><strong>BlurXTerminator ML5 beat simple sharpening on both our clean and our noisy test scenes.</strong> No other tool in the locked test did that. We added the older ML4† model later, and it passed both too, but ML5 was closer to the truth.</p>
+<p>Two others passed on the clean scenes only: Parallax Nano† and Cosmic Clarity AI5. The full AI5† version finished 37 of its 39 images, so its result covers only the ones it completed, and it was not in the blind ranking.</p>
+<p>Parallax V2 Fast looked excellent, and ranked first by eye on Messier 51. Our known-answer test did not show it recovering detail beyond a simple sharpen.</p>
+<p><strong>There is no universal winner.</strong> These results apply to one telescope, these settings and these images. “Not shown” means this test did not show it. It does not mean the detail is false.</p>
+<p class="muted">† marks a version we added after the main results had been seen, or scored separately from the locked test. Treat those as extra evidence, not part of the locked test.</p></div>
+<div class="facts" id="facts"></div></section>
+
+<section id="lab"><div class="lead"><h2>Compare any two results</h2><p>Pick a scene and any two versions, then drag. The last choice in each list is the reference: Hubble for the real targets, and the known truth for the scenes we built.</p></div>
+<div class="tabs" id="scenes" role="group" aria-label="Scene"></div>
+<div class="lab"><figure><div class="stage" id="stage"><div class="zoom"><img id="imL" alt=""><div class="clip"><img id="imR" alt=""></div></div><div class="bar"></div><span class="tag l" id="tagL"></span><span class="tag r" id="tagR"></span><input id="lab-range" type="range" min="0" max="100" value="50" aria-label="Move the divider between the two results"></div><figcaption id="cap"></figcaption></figure>
+<div class="side"><div class="pick"><label for="selL">Left<select id="selL"></select></label><label for="selR">Right<select id="selR"></select></label></div>
+<div class="tabs" id="zooms" role="group" aria-label="Zoom"><button id="z1" data-z="1">Fit</button><button id="z2" data-z="2">2×</button><button id="z4" data-z="4">4×</button><button id="zd" data-d="1" aria-pressed="false">Show difference</button></div>
+<div class="scroll"><table id="pairtab"></table></div>
+<div class="presets" id="presets" role="group" aria-label="Useful comparisons"></div></div></div></section>
+
+<section id="primer"><div class="lead"><h2>What blur does to two stars</h2><p>Here are two equal simulated stars, 2 pixels apart. The telescope and the air spread each one into a soft disc, and the discs merge. Deconvolution tries to undo that spread.</p></div>
+<div class="strip" style="--n:4"><figure><img src="handbook/experiments/deconvolution-measured/prim_truth.webp" alt="Two point stars, marked with rings"><figcaption><b>1. The truth.</b> Two points of light. One lands between pixels, so its light is shared.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/prim_control.webp" alt="One blurred, merged star"><figcaption><b>2. Blurred, with noise.</b> What every tool was given.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/prim_bxt.webp" alt="Two separate peaks"><figcaption><b>3. Recovered.</b> BlurXTerminator ML5 shows two peaks.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/prim_residual.webp" alt="Difference between the recovered result and the truth"><figcaption><b>4. What is still wrong.</b> Result minus truth. Blue is too dark, red is too bright.</figcaption></figure></div>
+<div class="prow"><figure><h3>Brightness along the line between the stars</h3><div id="profile"></div><figcaption>Each line is scaled to its own peak. Dashed lines mark the true star positions. A dip between them means the tool separated the pair.</figcaption></figure>
+<div><p>The untouched image, the simple sharpen and Parallax V2 Fast all show one peak here. ML5 shows two, in both noisy copies of the scene.</p><p>The match is not perfect. ML5’s stars are still wider than true points, which is the red ring in picture 4. We picked this pair as a clear example. Across all nine equal pairs at this spacing, ML5 split 6.</p></div></div></section>
+
+<section id="crops"><div class="lead"><h2>The same spot, through every tool</h2><p>These are the real pixels, enlarged with no smoothing. Click the picture, or use a marked spot, to move the box. Every tool follows.</p></div>
+<div class="tabs" id="spots" role="group" aria-label="Detail spots"></div>
+<div class="loupe"><figure><div class="finder" id="finder"><img id="fimg" alt="Untouched image used to choose a detail crop"><i id="box"></i></div><figcaption id="spotnote"></figcaption></figure><div class="sheet" id="sheet"></div></div></section>
+
+<section id="known"><div class="lead"><h2>First test: scenes where we know the answer</h2><p>We built nebula scenes in code, so none of these tools can have seen them. We blurred each one to match a real Seestar star, added noise, and handed the result to every tool. Then we measured how far each result was from the original.</p></div>
+<div class="three"><figure><img src="handbook/experiments/deconvolution-measured/K1_deep__reference.webp" alt="The original sharp scene"><figcaption>The truth: the scene before blur and noise.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/K1_deep__control.webp" alt="The blurred and noisy scene"><figcaption>What each tool was given.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/K1_deep__bxt.webp" alt="The BlurXTerminator result"><figcaption>One answer: BlurXTerminator ML5.</figcaption></figure></div>
+<figure><h3>Distance from the truth</h3><div class="key"><span><i style="background:#1a5f9c"></i>Clean scenes</span><span><i style="background:#93610d"></i>Noisy scenes, 4× the noise</span></div><div class="scroll"><div id="errchart"></div></div><figcaption>Error in the fine-detail band, compared with leaving the image alone. Lower is better, and the line at 1.0 is the untouched image. Middle value of 18 test windows; the pop-up gives a 90% interval for that middle value, not the lowest and highest windows. The scale is logarithmic. † marks versions added or scored separately after the first results.</figcaption></figure>
+<p>A strong simple sharpen reached a very low error on clean scenes. It also amplified noise 6.7 times and produced 1,263 false stars. That is why the pass rule compares each tool with a simple sharpen that adds no more noise than the tool does.</p></section>
+
+<section id="hubble"><div class="lead"><h2>Second test: does it agree with Hubble?</h2><p>Hubble’s view was blurred to match the Seestar. The difference between sharp and blurred Hubble tells us which detail the blur removed. We then asked how closely each tool’s added detail follows it.</p></div>
+<p class="note"><strong>Read these with care.</strong> Agreement supports a result. It is not proof. Hubble looked at another time, through a different filter, and covers only part of each picture. In M 13, about a quarter of the peaks would line up with some catalog star by chance, so small gaps between tools mean little.</p>
+<div class="tri" id="hub"></div>
+<figure><h3>M 13 peaks with no catalog match</h3><div class="bars" id="m13no"></div><figcaption>Repeatable peaks more than 1 pixel from any star in our Hubble list. These may be fainter stars we left off the list, merged stars, small position errors or false peaks. BlurXTerminator ML5 matched the most stars and also left the most unmatched peaks.</figcaption></figure>
+<div class="sub"><h3>A dark pillar against glowing gas, Messier 16</h3><div class="strip" id="s16"></div><p class="muted">The same 48-pixel square from each image. Look at the edge of the dark column, and compare how sharply it ends with Hubble’s oxygen view.</p></div>
+<div class="sub"><h3>Two close stars in Messier 13</h3><div class="strip" id="s13"></div><p class="muted"><span class="sw" style="border-color:#93610d"></span>Rings mark the two Hubble catalog stars, 2.3 pixels apart. We chose this pair because in each of our two data halves, ML5 has two distinct peaks, one within 1 pixel of each catalog star, and the untouched image does not (both stars share one peak). It shows what a success looks like, not how often it happens.</p></div></section>
+
+<section id="false"><div class="lead"><h2>Third test: does it add what isn’t there?</h2><p>One set of scenes held smooth clouds with no fine structure at all. Another held 2,580 simulated stars, so any extra star was an error.</p></div>
+<div class="sub" style="margin-top:0"><h3>What false stars look like</h3><div class="strip" style="--n:4"><figure><img src="handbook/experiments/deconvolution-measured/fs_truth.webp" alt="Three simulated stars"><figcaption>The truth: three stars.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/fs_control.webp" alt="The blurred input"><figcaption>What each tool was given.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/fs_bxt.webp" alt="BlurXTerminator result with no added stars"><figcaption>BlurXTerminator ML5: no false stars.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/fs_rl_tuned.webp" alt="Tuned Richardson-Lucy result with false stars around each real star"><figcaption>Tuned Richardson-Lucy: 11 false stars in this square.</figcaption></figure></div>
+<p class="muted"><span class="sw" style="border-color:#93610d"></span>Real star &nbsp; <span class="sw" style="border-color:#c43d2f"></span>False star. The dark rings are a known side effect of pushing this method hard, and their bright outer edges get counted as stars. We chose a crowded example to make it easy to see.</p></div>
+<div class="sub"><h3>What happens in a blank cloud</h3><div class="strip" style="--n:4"><figure><img src="handbook/experiments/deconvolution-measured/cloud_truth.webp" alt="Smooth cloud with no fine detail"><figcaption>The truth: smooth.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/cloud_control.webp" alt="Fine noise in the untouched image"><figcaption>Untouched: just noise.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/cloud_bxt.webp" alt="BlurXTerminator result, close to the untouched noise"><figcaption>BlurXTerminator ML5: almost unchanged.</figcaption></figure><figure><img src="handbook/experiments/deconvolution-measured/cloud_parallax_v1_aesthetics.webp" alt="Parallax V1 Aesthetics result with stronger texture"><figcaption>Parallax V1 Aesthetics: stronger texture.</figcaption></figure></div>
+<p class="muted">Only the fine detail is shown, averaged over two noisy copies and with the same contrast for all four. In this star-free square, fine texture varied 1.37 times as much as the untouched image for V1 Aesthetics, and 1.03 times for ML5.</p></div>
+<div class="cols" style="margin-top:26px"><figure><h3>False stars in the simulated fields</h3><div class="bars" id="fs"></div><figcaption>Repeatable peaks with no simulated star within 3 pixels. Every version not shown had 11 or fewer.</figcaption></figure><figure><h3>Smooth-cloud windows with an added pattern</h3><div class="bars" id="k3"></div><figcaption>Windows, out of 18 clean-scene windows, above our pattern limit. AI5 (full) was scored on 12. This count is a warning sign, not proof of invented detail.</figcaption></figure></div></section>
+
+<section id="blind"><div class="lead"><h2>What the eye preferred</h2><p>“I’m not an artist, and I don’t really trust my own eye. So I ranked these blind, then checked them against hard evidence.”</p><p class="muted">Jeff’s order, best to worst, with the tool names hidden. BlurXTerminator placed second, first and second, the best average of the eight.</p></div><p class="cue">Your screen shows the first few. Swipe each row sideways for all eight, or open the full order below.</p><div class="rank" id="rank"></div><details><summary>The full order, as a list</summary><div class="scroll"><table class="stick" id="ranktab"></table></div></details>
+<p class="note">Before ranking, Jeff had seen an AI reviewer’s order for these same images. Jeff then judged reshuffled, renumbered sheets by eye. The ranking was blind to the tool names, but it may have been influenced, so we do not claim the two agreed independently. Only the eight main versions were ranked.</p></section>
+
+<section id="ml"><div class="lead"><h2>BlurXTerminator ML4 or ML5?</h2><p>Same image, same settings, different model. ML5 was ahead on nearly every measure here, usually by a modest amount.</p></div><div class="scroll"><table id="mltab"></table></div><div><button id="mlgo">Compare ML4 and ML5 on M 51</button></div></section>
+
+<section id="all"><div class="lead"><h2>Every number</h2><p class="muted">An amber underline marks the best value in a column. “Detail only” means the tool’s star shaping was switched off. † marks versions added or scored separately after the ranking and first scores had been seen.</p></div><p class="cue">Swipe sideways for all 13 columns. The tool names stay in view.</p><div class="scroll"><table class="full stick" id="fulltab"></table></div></section>
+
+<section id="finals"><div class="lead"><h2>What Hubble’s own data looks like, finished</h2><p class="stamp">Our processing of archival Hubble data. Not scored.</p><p>We had public Hubble archive images on hand for the test, already calibrated and combined by the archive teams, so we processed the colour ourselves. We used no deconvolution or sharpening tool. We did repair small gaps and marks, listed under each picture.</p></div>
+<div class="pair"><figure><img loading="lazy" src="handbook/experiments/deconvolution-measured/m51_hubble.webp" alt="Messier 51 processed from Hubble data"><figcaption>Messier 51. Red, green and blue from Hubble’s broadband filters, with hydrogen added. About 2,550 missing pixels in a narrow strip were filled with nearby texture. Credit: NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA). Processing: Jeff / Measure the Pixels.</figcaption></figure>
+<figure><img loading="lazy" src="handbook/experiments/deconvolution-measured/m16_hubble.webp" alt="The Pillars of Creation in Messier 16 processed from Hubble data"><figcaption>The Pillars of Creation in Messier 16, in false colour: sulphur is red, hydrogen green, oxygen blue. A lens ghost was covered, and small dark marks were replaced: about 1,300, 160 and 250 in the three filters. Credit: NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Processing: Jeff / Measure the Pixels.</figcaption></figure></div></section>
+
+<section id="method"><h2>How we kept it fair</h2><div class="cols">
+<div><h3>Rules first</h3><p>The rules, images and settings for the main test were locked before we scored it. Each tool was given the same 39 images.</p><p class="note" style="overflow-wrap:anywhere">Locked rules, SHA-256: 09a89f460541d1f03f18a2b00f33bd0a2b86ed5fcaff58e64cd6a1ab49e4d618</p></div>
+<div><h3>Same stretch for everyone</h3><p>Each picture is brightened using numbers taken from the untouched image alone. No version gets a kinder display.</p></div>
+<div><h3>Parallax V2 settings</h3><p>The main test used V2 Fast at Sharpen 3. SyQon’s own default is 5, so we added Fast 5, Ultra 5, Natural 5 and Nano 3 afterwards.</p></div>
+<div><h3>BlurXTerminator settings</h3><p>ML4 and ML5 ran from the same RC Astro command-line program, with Sharpen Stars 0.5 and Sharpen Nonstellar 0.5, both on all 39 images. Only the model version changed. ML4 ran after the ranking and first scores.</p></div>
+<div><h3>Cosmic Clarity AI5</h3><p>The full version failed on 2 of 39 images, so our locked rules kept it out of the main results and the ranking. We scored its finished images separately.</p></div>
+<div><h3>Richardson-Lucy is one colour</h3><p>Our classic deconvolution ran on brightness only. The pictures here borrow colour from the untouched image so you can compare them.</p></div>
+<div><h3>What this cannot tell you</h3><p>We tested one telescope, three real targets and a small set of simulated scenes. A different camera, image scale or setting could change the order.</p></div></div>
+<details><summary>What each measurement means</summary><ul>
+<li><strong>Error:</strong> distance from the truth in the fine-detail band (0.10 to 0.30 cycles per pixel), where the blur removed most of the contrast. The untouched image is 1.0.</li>
+<li><strong>Recovers detail:</strong> the tool must restore blurred signal, land closer to the truth than the untouched image, beat a simple sharpen with no more noise, and do so in every scene.</li>
+<li><strong>Noise:</strong> how much the part that changes between two noisy copies grew. The untouched image is 1.0.</li>
+<li><strong>Hubble agreement:</strong> correlation between the detail a tool added and the detail Hubble says was missing. 1.0 is perfect.</li>
+<li><strong>Close pairs:</strong> equal pairs 2 pixels apart that were split into two stars, out of 9.</li></ul></details>
+<details><summary>The data behind the pictures</summary><ul><li>M 51: 26.6 hours, IR-cut filter.</li><li>M 16: 11.7 hours, light-pollution filter.</li><li>M 13: 3.4 hours, IR-cut filter.</li><li>Hubble references: M 51 program 10452 (F555W), M 16 program 13926 (F502N), and M 13 program 10775 (F606W; Sarajedini et al. 2007, Anderson et al. 2008), from the MAST archive.</li></ul></details></section>
+<section id="record"><h2>Versions and evidence</h2><p>Tested December 2026 · BlurXTerminator ML4 and ML5 (RC Astro 2.6.6) · Cosmic Clarity AI4 (SASpro 1.21.0) and AI5 (SASpro 2.3.4) · Parallax V1 (SyQon Studio 1.1.9) · Parallax V2 and Nano (SyQon Studio 1.2.2.1) · Richardson-Lucy (PixInsight 1.9.3)</p><p class="note" style="overflow-wrap:anywhere">Pinned evidence record: <code>docs/episodes/deconvolution_measured_evidence.md</code> at <code>05b8ac51ff89dbad8b040abb608a59b2ab94fab8</code> · content revision 1. Evidence and archive access are by request.</p></section><div id="tip" hidden></div></article><script src="handbook/experiments/deconvolution-measured/deconvolution.js"></script></main><footer><div>NOVA / bounded decisions · recorded evidence · human review<br>
+<a href="https://github.com/measurethepixels/nova">GitHub</a> · <a href="https://www.youtube.com/@measurethepixels">YouTube</a> · <a href="privacy.html">Privacy</a></div>
+<div class="footer-tag">Measure the pixels. Make the call.<br>
+© 2026 Jeff. Measure the Pixels™. All rights reserved.</div></footer></body></html>
