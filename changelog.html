@@ -82,6 +82,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <p>Human-readable mirror of <code>workflow_history.json</code> (the machine source of truth). The <b>current version</b> is stamped into every run&#x27;s <code>run.log</code> (<code>workflow_version</code>) and inherited by each saved critique, so the batch evaluation can group runs by the pipeline version that produced them.</p>
 <p><b>Semver policy (scoring pipeline):</b> <li><b>MAJOR</b> — scoring model or step add/remove; scores no longer comparable across</li>   versions (resets the critique baseline). <li><b>MINOR</b> — param/threshold/gate tuning that changes output but keeps comparability.</li> <li><b>PATCH</b> — bug fix not expected to change good-run output.</li></p>
 <p><b>To bump:</b> append a new entry to <code>workflow_history.json</code> (set <code>current</code> and add to <code>versions</code>), mirror it here, and record which critiques drove the change. Code reads the latest version automatically — no other edit needed.</p>
+<h2>2.25.2 — 2026-12-28 (patch, #1179)</h2>
+<p>Keep an accepted broadband SPCC result when NAS scratch cleanup fails. The guard held the result file open while removing its scratch folder; the NAS refused, and that error sent an accepted calibration to ColorCalibration (M 50, run 601). Guard limits unchanged.</p>
 <h2>2.25.1 — 2026-12-28 (patch, #1179)</h2>
 <p>Restore the PC to CD header conversion for broadband SPCC. 2.25.0 limited it to LP, so the new guard refused every PC-form input and used ColorCalibration instead. Found by the first production run after deployment (M 50, run 600). Guard limits unchanged.</p>
 <h2>2.25.0 — 2026-12-27 (minor, #1179)</h2>
