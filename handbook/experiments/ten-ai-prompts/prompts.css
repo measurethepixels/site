@@ -1,0 +1,27 @@
+.tp-page h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:18ch;text-transform:none;line-height:1.1;text-wrap:balance;margin:.3em 0 .4em}
+.tp-page h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15;text-wrap:balance;margin:0}
+.tp-page h3{font-size:1.05rem;margin:0 0 -.6rem}
+.tp-page p{max-width:68ch;margin:0}
+.tp-page p,.tp-page li{overflow-wrap:anywhere}
+.tp-page .tp-intro,.tp-page section{display:grid;gap:1rem}
+.tp-page section{margin-top:3.5rem;scroll-margin-top:6rem}
+.tp-page section>*{min-width:0}
+.tp-page .tp-watch{display:inline-flex;align-items:center;min-height:44px;width:max-content;font-weight:600}
+.tp-page nav{margin-top:1.5rem}
+.tp-page .tp-index{columns:2 18rem;padding:0;list-style:none;margin:0}
+.tp-page .tp-index a{display:inline-block;padding:.55rem 0}
+.tp-page .tp-copy{border:1px solid var(--line);border-left:4px solid var(--amber);background:var(--panel,#ebe5d8);padding:1rem;display:grid;gap:.8rem}
+.tp-page .tp-copy p{font-size:1.08rem;line-height:1.55}
+.tp-page button{min-height:44px;width:max-content;padding:.5rem 1rem;font:inherit;font-weight:600;color:var(--paper);background:var(--ink);border:1px solid var(--ink);border-radius:2px;cursor:pointer}
+.tp-page button:hover{background:var(--blue,#1a5f9c)}
+.tp-page :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.tp-page details{border-top:1px solid var(--line);padding-top:.3rem}
+.tp-page summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.tp-page summary::before{content:"+";width:1.4rem;font-weight:700}
+.tp-page details[open]>summary::before{content:"\2212"}
+.tp-page pre{margin:0 0 .8rem;padding:1rem;overflow-x:auto;background:var(--panel,#ebe5d8);border:1px solid var(--line);font-size:.82rem;line-height:1.5;white-space:pre}
+.tp-page .tp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:760px}
+.tp-page figure{margin:0}
+.tp-page figure img{display:block;width:100%;height:auto;background:#05090d}
+.tp-page figcaption{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.tp-page .tp-note{color:var(--muted);font-size:.92rem}
