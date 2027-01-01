@@ -47,7 +47,7 @@ function draw(time){raf=0;if(dead||dismissed||paused||!visible||document.hidden)
  // four corners still determine its parity; the camera never invents a flip.
  const east=norm(cross(north,camera)),roll=Math.atan2(dot(targetUp,east),dot(targetUp,north))*zoom;
  let up=add(scale(north,Math.cos(roll)),scale(east,Math.sin(roll)));
- const right=norm(cross(up,camera));up=norm(cross(camera,right));
+ const right=norm(cross(camera,up));up=norm(cross(right,camera));
  const cover=item?Math.min(item.fieldH,item.fieldW/(width/height))*.96:.8;
  const tangent=Math.exp(mix(Math.log(1.25),Math.log(cover/2),zoom)),focal=height/(2*tangent);
  const project=v=>{const z=dot(v,camera);if(z<=.03)return null;return [width/2+dot(v,right)/z*focal,height/2-dot(v,up)/z*focal];};

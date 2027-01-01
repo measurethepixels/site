@@ -41,3 +41,5 @@
  .sky-nav-menu{position:absolute;right:0;top:100%;background:#0b1825;color:#edf1f5;min-width:150px;padding:.4rem .7rem;border:1px solid #556577}
  .sky-nav-menu a{white-space:nowrap;display:flex;min-height:44px;align-items:center}
 }
+/* The static catalogue was plotted with RA increasing right. Match the north-up canvas. */
+.sky-poster{transform:scaleX(-1)}
